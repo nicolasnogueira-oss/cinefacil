@@ -1,6 +1,8 @@
 import csv
 
-cabeçalho = ["id", "filme", "sala", "horario", "preço"]
+arquivo_sessoes = "sessoes.csv"
+
+cabecalho = ["id", "filme", "sala", "horario", "preço"]
 
 filmes = ["O Poderoso Chefão", "Titanic", "Vingadores: Ultimato", "Jurassic Park",
     "O Rei Leão", "Matrix", "Forrest Gump", "Toy Story", "Shrek",
@@ -31,28 +33,30 @@ def preco_do_horario(posicao):
         return 25.00
     return 30.00
 
+
 def gerar_sessoes():
     linhas = []
-     for i in range(51):
-        salas[i % len(salas)]
+    for i in range(len(filmes)):
+        sala = salas[i % len(salas)]
         indice_horario = i // len(salas)
-        linha = [
+        linhas.append([
             str(i + 1),
-            filmes[i % 10],
+            filmes[i],
+            sala,
             horarios[indice_horario],
             f"{preco_do_horario(indice_horario):.2f}",
-        ]
-        linhas.append(linha)
+        ])
     return linhas
 
 
-def salvar(nome_arquivo, linhas):
-    with open(nome_arquivo, "w", encoding="utf-8", newline="") as arquivo:
+def salvar(caminho, linhas):
+    with open(caminho, "w", encoding="utf-8", newline="") as arquivo:
         escritor = csv.writer(arquivo)
-        escritor.writerow(CABECALHO)
+        escritor.writerow(cabecalho)
         escritor.writerows(linhas)
 
 
-sessoes = gerar_sessoes()
-salvar("sessoes.csv", sessoes)
-print("Criados: sessoes.csv (50 sessões)")
+if __name__ == "__main__":
+    sessoes = gerar_sessoes()
+    salvar(arquivo_sessoes, sessoes)
+    print(f"Criado: {arquivo_sessoes} ({len(sessoes)} sessões)")
