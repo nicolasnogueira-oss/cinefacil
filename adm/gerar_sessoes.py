@@ -31,6 +31,7 @@ def preco_do_horario(posicao):
         return 20.00
     if posicao < 6:
         return 25.00
+    elif posicao < 9:
     return 30.00
 
 
