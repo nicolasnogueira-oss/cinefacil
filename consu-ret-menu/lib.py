@@ -34,4 +34,15 @@ horarios = ["10:00", "11:30", "13:00", "14:30", "16:00","17:30", "19:00", "20:30
 def listar_sessoes():
     for i in range(len(filmes)):
         print(f"Sessão: {i + 1} - Filme: {filmes[i]} - Sala: {salas[i % len(salas)]} - Horário: {horarios[i // len(salas)]}")
-print(listar_sessoes())
+#print(listar_sessoes())
+
+
+def buscar_sessao():
+    nome = input("Digite o nome do filme que deseja buscar: ").lower()
+    encontrado = False
+    for i in range(len(filmes)):
+        if filmes[i].lower() == nome:
+             print(f"Sessão: {i + 1} - Filme: {filmes[i]} - Sala: {salas[i % len(salas)]} - Horário: {horarios[i // len(salas)]}")
+             encontrado = True
+
+print(buscar_sessao())
