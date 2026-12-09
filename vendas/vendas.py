@@ -5,13 +5,7 @@ COLUNAS = 10
 
 # é o mapa de cadeiras para escolher
 def montar_mapa(id_sessao, vendas):
-    """Cria o mapa de cadeiras da sessão e marca as já vendidas.
-
-    O mapa é uma lista de listas: mapa[fila][coluna].
-    Cada cadeira é "livre" ou "ocupada".
-    Como a lista começa no 0, a cadeira da fila 1, coluna 1
-    fica em mapa[0][0].
-    """
+    
     mapa = []
     for i in range(FILAS):
         fila = ["livre"] * COLUNAS
