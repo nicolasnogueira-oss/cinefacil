@@ -46,3 +46,18 @@ def ler_horario(mensagem):
         if horario_valido(texto):
             return texto
         print("Horário inválido. Use o formato 18:00.")
+
+def ler_preco(mensagem):
+    while True:
+        texto = input(mensagem).strip()
+        if preco_valido(texto):
+            return f"{float(texto):.2f}"  
+        print("Preço inválido. Use número maior que zero com ponto (25.00).")
+
+
+def ler_texto(mensagem):
+    while True:
+        texto = input(mensagem).strip()
+        if texto != "" and "," not in texto:
+            return texto
+        print("Não pode ficar vazio nem ter vírgula.")
