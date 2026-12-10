@@ -139,3 +139,19 @@ def alterar_sessao():
 
     salvar_sessoes(sessoes)
     print("Sessão alterada.")
+
+    def excluir_sessao():
+    sessoes = carregar_sessoes()
+    id_digitado = input("Id da sessão a excluir: ").strip()
+    posicao = achar_posicao(sessoes, id_digitado)
+    if posicao == -1:
+        print("Id não encontrado.")
+        return
+    s = sessoes[posicao]
+    print(f"{s[0]} | {s[1]} | {s[2]} | {s[3]} | R$ {s[4]}")
+    if perguntar_sim_nao("Excluir? (s/n): "):
+        sessoes.pop(posicao)
+        salvar_sessoes(sessoes)
+        print("Sessão excluída.")
+    else:
+        print("Nada foi excluído.")
