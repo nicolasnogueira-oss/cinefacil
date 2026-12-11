@@ -1,4 +1,6 @@
-from lib import ler_inteiro
+from admin import carregar_sessoes, cadastrar_sessao, alterar_sessao, excluir_sessao
+from vendas import registrar_venda, carregar_vendas
+from lib import ler_inteiro, listar_sessoes, buscar_sessao
 
 
 def menu_principal():

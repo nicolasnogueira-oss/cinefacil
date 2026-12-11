@@ -1,4 +1,5 @@
 import csv
+from lib import listar_sessoes
 
 arquivo = "sessoes.csv"
 cabecalho = ["id", "filme", "sala", "horario", "preco"]
@@ -140,7 +141,7 @@ def alterar_sessao():
     salvar_sessoes(sessoes)
     print("Sessão alterada.")
 
-    def excluir_sessao():
+def excluir_sessao():
     sessoes = carregar_sessoes()
     id_digitado = input("Id da sessão a excluir: ").strip()
     posicao = achar_posicao(sessoes, id_digitado)

@@ -1,3 +1,5 @@
+import csv
+
 def ler_inteiro():
     while True:
         try:
@@ -6,7 +8,6 @@ def ler_inteiro():
         except ValueError:
             print("Digite apenas números inteiros!")
 
-#print(ler_inteiro())
 
 filmes = filmes = ["O Poderoso Chefão", "Titanic", "Vingadores: Ultimato", "Jurassic Park",
     "O Rei Leão", "Matrix", "Forrest Gump", "Toy Story", "Shrek",
@@ -34,7 +35,6 @@ horarios = ["10:00", "11:30", "13:00", "14:30", "16:00","17:30", "19:00", "20:30
 def listar_sessoes():
     for i in range(len(filmes)):
         print(f"Sessão: {i + 1} - Filme: {filmes[i]} - Sala: {salas[i % len(salas)]} - Horário: {horarios[i // len(salas)]}")
-#print(listar_sessoes())
 
 
 def buscar_sessao():
