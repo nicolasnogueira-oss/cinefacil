@@ -30,8 +30,7 @@ def menu_atendente():
         print("1 - Listar sessões")
         print("2 - Buscar filme")
         print("3 - Realizar venda")
-        print("4 - Relatório de vendas")
-        print("5 - Voltar")
+        print("4 - Voltar")
 
         opcao = ler_inteiro("Escolha uma opção: ")
 
@@ -42,8 +41,6 @@ def menu_atendente():
         elif opcao == 3:
            registrar_vendas()
         elif opcao == 4:
-            print("Em construção")  
-        elif opcao == 5:
             break
         else:
             print("Opção inválida!")
