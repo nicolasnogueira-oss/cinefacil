@@ -1,2 +1,51 @@
-id,filme,sala,horario,preco
-1,nicolau,22,20:00,82.00
+id,filme,sala,horario,preço
+1,O Poderoso Chefão,Sala 1,10:00,20.00
+2,Titanic,Sala 2,10:00,20.00
+3,Vingadores: Ultimato,Sala 3,10:00,20.00
+4,Jurassic Park,Sala 4,10:00,20.00
+5,O Rei Leão,Sala 5,10:00,20.00
+6,Matrix,Sala 1,11:30,20.00
+7,Forrest Gump,Sala 2,11:30,20.00
+8,Toy Story,Sala 3,11:30,20.00
+9,Shrek,Sala 4,11:30,20.00
+10,Procurando Nemo,Sala 5,11:30,20.00
+11,Homem-Aranha: Sem Volta para Casa,Sala 1,13:00,20.00
+12,Batman: O Cavaleiro das Trevas,Sala 2,13:00,20.00
+13,Interestelar,Sala 3,13:00,20.00
+14,A Origem,Sala 4,13:00,20.00
+15,Gladiador,Sala 5,13:00,20.00
+16,Avatar,Sala 1,14:30,25.00
+17,Star Wars: Uma Nova Esperança,Sala 2,14:30,25.00
+18,O Senhor dos Anéis: A Sociedade do Anel,Sala 3,14:30,25.00
+19,Harry Potter e a Pedra Filosofal,Sala 4,14:30,25.00
+20,Os Incríveis,Sala 5,14:30,25.00
+21,Divertida Mente,Sala 1,16:00,25.00
+22,Moana,Sala 2,16:00,25.00
+23,Frozen: Uma Aventura Congelante,Sala 3,16:00,25.00
+24,Coco,Sala 4,16:00,25.00
+25,Up: Altas Aventuras,Sala 5,16:00,25.00
+26,Wall-E,Sala 1,17:30,25.00
+27,Ratatouille,Sala 2,17:30,25.00
+28,Carros,Sala 3,17:30,25.00
+29,Monstros S.A.,Sala 4,17:30,25.00
+30,Os Vingadores,Sala 5,17:30,25.00
+31,Pantera Negra,Sala 1,19:00,30.00
+32,Homem de Ferro,Sala 2,19:00,30.00
+33,Guardiões da Galáxia,Sala 3,19:00,30.00
+34,Mad Max: Estrada da Fúria,Sala 4,19:00,30.00
+35,John Wick: De Volta ao Jogo,Sala 5,19:00,30.00
+36,Top Gun: Maverick,Sala 1,20:30,30.00
+37,Missão: Impossível,Sala 2,20:30,30.00
+38,Velozes e Furiosos,Sala 3,20:30,30.00
+39,Pulp Fiction,Sala 4,20:30,30.00
+40,Clube da Luta,Sala 5,20:30,30.00
+41,Parasita,Sala 1,22:00,30.00
+42,Coringa,Sala 2,22:00,30.00
+43,Oppenheimer,Sala 3,22:00,30.00
+44,Barbie,Sala 4,22:00,30.00
+45,Ilha do medo,Sala 5,22:00,30.00
+46,Cidade de Deus,Sala 1,23:30,30.00
+47,Tropa de Elite,Sala 2,23:30,30.00
+48,Central do Brasil,Sala 3,23:30,30.00
+49,O Auto da Compadecida,Sala 4,23:30,30.00
+50,De Volta para o Futuro,Sala 5,23:30,30.00

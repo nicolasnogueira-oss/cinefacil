@@ -57,7 +57,7 @@ def escolher_cadeira(mapa):
             lugar_vazio = True
             print(f"Você escolheu a cadeira {fila_escolhida},{coluna_escolhida}")
         else:
-                print(" Essa cadeira está ocupada, escolha outra")
+            print(" Essa cadeira está ocupada, escolha outra")
     return fila_escolhida, coluna_escolhida
 
 
@@ -104,10 +104,19 @@ def registrar_vendas():
     if sessao is None:
         print("Sessão não encontrada.")
         return
-
+    vendas = carregar_vendas()
+    mapa = montar_mapa(sessao[0], vendas)
+        
+    tem_livre = False
+    for linha in mapa:
+        if "livre" in linha:
+            tem_livre = True
+    if not tem_livre:                    
+        print("Sessão lotada.")
+        return
     
-
-    # 3) escolher cadeira e tipo do ingresso
+       
+    
     mostrar_mapa(mapa)
     fila, coluna = escolher_cadeira(mapa)
 
@@ -116,6 +125,23 @@ def registrar_vendas():
         tipo = "inteira"
     else:
         tipo = "meia"
+
+    preco = calcular_preco(sessao[4], tipo)
+    print()
+    print(f"Filme: {sessao[1]} | Sala {sessao[2]} | {sessao[3]}")
+    print(f"Cadeira: fila {fila}, coluna {coluna} | {tipo} | R$ {preco:.2f}")
+
+    if not perguntar_sim_nao("Confirmar venda? (s/n): "):
+        print("Venda cancelada.")
+        return
+
+    arquivo_existe = os.path.exists(arquivo_vendas)
+    with open(arquivo_vendas, "a", encoding="utf-8", newline="") as f:
+        escritor = csv.writer(f)
+        if not arquivo_existe:
+            escritor.writerow(["id_sessao", "fila", "coluna", "tipo"])
+        escritor.writerow([sessao[0], fila, coluna, tipo])
+    print("Venda registrada!")
 
     
 
@@ -127,9 +153,7 @@ if __name__ == "__main__":
         ["1", "8", "10", "inteira"],
         ["2", "1", "1", "meia"],   
     ]
-    mapa = montar_mapa(1, vendas_teste)
-    mostrar_mapa(mapa)
-    print(escolher_cadeira(mapa))
+
 
 
 
