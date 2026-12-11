@@ -1,5 +1,5 @@
 import csv
-from lib import listar_sessoes
+
 
 arquivo = "sessoes.csv"
 cabecalho = ["id", "filme", "sala", "horario", "preco"]
@@ -7,8 +7,8 @@ cabecalho = ["id", "filme", "sala", "horario", "preco"]
 def carregar_sessoes():
     sessoes = []
     try:
-        with open(arquivo, "r", encoding="utf-8", newline="") as arquivo:
-            leitor = csv.reader(arquivo)
+        with open(arquivo, "r", encoding="utf-8", newline="") as f:
+            leitor = csv.reader(f)
             next(leitor, None)  
             for linha in leitor:
                 if len(linha) == 5:  
@@ -18,8 +18,8 @@ def carregar_sessoes():
     return sessoes
 
 def salvar_sessoes(sessoes):
-    with open(arquivo, "w", encoding="utf-8", newline="") as arquivo:
-        escritor = csv.writer(arquivo)
+    with open(arquivo, "w", encoding="utf-8", newline="") as f:
+        escritor = csv.writer(f)
         escritor.writerow(cabecalho)
         escritor.writerows(sessoes)
 
@@ -81,8 +81,10 @@ def achar_posicao(sessoes, id_digitado):
 def perguntar_sim_nao(mensagem):
     while True:
         resposta = input(mensagem).strip().lower()
-        if resposta in ("sim", "não"):
-            return resposta == "sim"
+        if resposta in ("s", "sim"):
+            return True
+        if resposta in ("n", "não", "nao"):
+            return False
         print("Responda sim ou não.")
 
 def cadastrar_sessao():

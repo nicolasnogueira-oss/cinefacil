@@ -1,5 +1,5 @@
-from admin import carregar_sessoes, cadastrar_sessao, alterar_sessao, excluir_sessao
-from vendas import registrar_venda, carregar_vendas
+from admin import cadastrar_sessao, alterar_sessao, excluir_sessao
+
 from lib import ler_inteiro, listar_sessoes, buscar_sessao
 
 
@@ -26,20 +26,23 @@ def menu_principal():
 def menu_atendente():
     while True:
         print("\n===== ÁREA DO ATENDENTE =====")
-        print("1 - Consultar filmes")
-        print("2 - Realizar venda")
-        print("3 - Relatório de vendas")
-        print("4 - Voltar")
+        print("1 - Listar sessões")
+        print("2 - Buscar filme")
+        print("3 - Realizar venda")
+        print("4 - Relatório de vendas")
+        print("5 - Voltar")
 
         opcao = ler_inteiro("Escolha uma opção: ")
 
         if opcao == 1:
-            print("Em construção")
+            listar_sessoes()
         elif opcao == 2:
-            print("Em construção")
+            buscar_sessao()
         elif opcao == 3:
-            print("Em construção")
+            print("Em construção")  
         elif opcao == 4:
+            print("Em construção")  
+        elif opcao == 5:
             break
         else:
             print("Opção inválida!")
@@ -48,23 +51,24 @@ def menu_atendente():
 def menu_admin():
     while True:
         print("\n===== ÁREA DO ADMINISTRADOR =====")
-        print("1 - Cadastrar filmes")
-        print("2 - Alterar filmes")
-        print("3 - Excluir filmes")
-        print("4 - Cadastrar seções")
+        print("1 - Cadastrar sessão")
+        print("2 - Alterar sessão")
+        print("3 - Excluir sessão")
+        print("4 - Listar sessões")
         print("5 - Cadastrar produtos")
         print("6 - Voltar")
 
         opcao = ler_inteiro("Escolha uma opção: ")
 
+    
         if opcao == 1:
-            print("Em construção")
+            cadastrar_sessao()
         elif opcao == 2:
-            print("Em construção")
+            alterar_sessao()
         elif opcao == 3:
-            print("Em construção")
+            excluir_sessao()
         elif opcao == 4:
-            print("Em construção")
+            listar_sessoes()
         elif opcao == 5:
             print("Em construção")
         elif opcao == 6:
