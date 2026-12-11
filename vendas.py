@@ -1,25 +1,12 @@
-def ler_inteiro(mensagem="Digite um número: ", minimo=None, maximo=None):
-    while True:
-        texto = input(mensagem).strip()
-
-        if not texto.isdecimal():
-            print("Digite apenas números inteiros.")
-            continue
-
-        numero = int(texto)
-
-        if minimo is not None and numero < minimo:
-            print(f"O número deve ser no mínimo {minimo}.")
-        elif maximo is not None and numero > maximo:
-            print(f"O número deve ser no máximo {maximo}.")
-        else:
-            return numero
-
-
-
+import csv
+import os
+from admin import carregar_sessoes, perguntar_sim_nao
+from lib import listar_sessoes
+from lib import ler_inteiro
 
 FILAS = 8
 COLUNAS = 10
+arquivo_vendas = "vendas.csv"
 
 # é o mapa de cadeiras para escolher
 def montar_mapa(id_sessao, vendas):
@@ -38,7 +25,6 @@ def montar_mapa(id_sessao, vendas):
             mapa[fila][coluna] = "ocupada"
 
     return mapa
-
 
 def mostrar_mapa(mapa):
     print()
@@ -72,7 +58,7 @@ def escolher_cadeira(mapa):
             print(f"Você escolheu a cadeira {fila_escolhida},{coluna_escolhida}")
         else:
                 print(" Essa cadeira está ocupada, escolha outra")
-        return fila_escolhida, coluna_escolhida
+    return fila_escolhida, coluna_escolhida
 
 
 def calcular_preco(preco, tipo):
@@ -83,7 +69,55 @@ def calcular_preco(preco, tipo):
 
     return round(preco, 2)
 
+def carregar_vendas():
+    vendas = []
+    if not os.path.exists(arquivo_vendas):
+        return vendas                    # arquivo ainda não existe
 
+    with open(arquivo_vendas, "r", encoding="utf-8", newline="") as f:
+        linhas = list(csv.reader(f))    
+
+    for linha in linhas[1:]:             
+        if len(linha) == 4:
+            vendas.append(linha)
+    return vendas
+
+
+
+
+
+
+
+def registrar_vendas():
+
+    sessoes = carregar_sessoes()
+    if len(sessoes) == 0:
+        print("Nenhuma sessão cadastrada.")
+        return
+
+    listar_sessoes()
+    id_digitado = ler_inteiro("Id da sessão: ", 1)
+    sessao = None
+    for s in sessoes:
+        if s[0] == str(id_digitado):
+            sessao = s
+    if sessao is None:
+        print("Sessão não encontrada.")
+        return
+
+    
+
+    # 3) escolher cadeira e tipo do ingresso
+    mostrar_mapa(mapa)
+    fila, coluna = escolher_cadeira(mapa)
+
+    tipo_escolhido = ler_inteiro("Tipo (1 = inteira, 2 = meia): ", 1, 2)
+    if tipo_escolhido == 1:
+        tipo = "inteira"
+    else:
+        tipo = "meia"
+
+    
 
 
 if __name__ == "__main__":

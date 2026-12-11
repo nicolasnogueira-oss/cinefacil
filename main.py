@@ -1,6 +1,7 @@
 from admin import cadastrar_sessao, alterar_sessao, excluir_sessao
 
 from lib import ler_inteiro, listar_sessoes, buscar_sessao
+from vendas import registrar_vendas
 
 
 def menu_principal():
@@ -39,7 +40,7 @@ def menu_atendente():
         elif opcao == 2:
             buscar_sessao()
         elif opcao == 3:
-            print("Em construção")  
+           registrar_vendas()
         elif opcao == 4:
             print("Em construção")  
         elif opcao == 5:
@@ -55,8 +56,8 @@ def menu_admin():
         print("2 - Alterar sessão")
         print("3 - Excluir sessão")
         print("4 - Listar sessões")
-        print("5 - Cadastrar produtos")
-        print("6 - Voltar")
+        print("5 - Voltar")
+        
 
         opcao = ler_inteiro("Escolha uma opção: ")
 
@@ -70,8 +71,6 @@ def menu_admin():
         elif opcao == 4:
             listar_sessoes()
         elif opcao == 5:
-            print("Em construção")
-        elif opcao == 6:
             break
         else:
             print("Opção inválida!")
