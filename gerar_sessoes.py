@@ -3,7 +3,7 @@ import csv
 arquivo_sessoes = "sessoes.csv"
 
 cabecalho = ["id", "filme", "sala", "horario", "preço"]
-
+# Era só pra teste antes de colocar de o adm conseguir adicionar seções
 filmes = ["O Poderoso Chefão", "Titanic", "Vingadores: Ultimato", "Jurassic Park",
     "O Rei Leão", "Matrix", "Forrest Gump", "Toy Story", "Shrek",
     "Procurando Nemo", "Homem-Aranha: Sem Volta para Casa",

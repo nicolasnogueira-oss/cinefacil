@@ -2,12 +2,19 @@ import csv
 from admin import carregar_sessoes
 
 
-def ler_inteiro(mensagem):
+def ler_inteiro(mensagem="Digite um número: ", minimo=None, maximo=None):
     while True:
-        try:
-            return int(input(mensagem))
-        except ValueError:
-            print("Digite apenas números inteiros!")
+        texto = input(mensagem).strip()
+        if not texto.isdecimal():
+            print("Digite apenas números inteiros.")
+            continue
+        numero = int(texto)
+        if minimo is not None and numero < minimo:
+            print(f"O número deve ser no mínimo {minimo}.")
+        elif maximo is not None and numero > maximo:
+            print(f"O número deve ser no máximo {maximo}.")
+        else:
+            return numero
 
 def mostrar_sessao(s):
     print(f"Sessão: {s[0]} - Filme: {s[1]} - Sala: {s[2]} - Horário: {s[3]} - Preço: R$ {s[4]}")
